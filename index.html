@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1b1410">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pax Renaissance">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Pax Renaissance</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/ux.css">
+</head>
+<body>
+<div id="app">
+  <!-- Pantalla de inicio -->
+  <section id="home" class="screen">
+    <div class="home-card">
+      <div class="logo"><span>PAX</span><b>RENAISSANCE</b></div>
+      <p class="tag">Banqueros, reyes y repúblicas · 1460–1530</p>
+      <div id="resume" class="resume" hidden></div>
+      <form id="setup" autocomplete="off">
+        <fieldset><legend>Modo de juego</legend>
+          <label class="opt"><input type="radio" name="mode" value="ai" checked><span>Contra la IA</span></label>
+          <label class="opt"><input type="radio" name="mode" value="human"><span>Contra otro humano<small>(mismo dispositivo, pasando el turno)</small></span></label>
+          <label class="opt"><input type="radio" name="mode" value="net"><span>Online con otro dispositivo<small>(conexión directa WebRTC, 2 jugadores)</small></span></label>
+        </fieldset>
+        <fieldset id="fsLevel"><legend>Nivel de la IA</legend>
+          <label class="opt"><input type="radio" name="level" value="easy"><span>Fácil</span></label>
+          <label class="opt"><input type="radio" name="level" value="medium" checked><span>Medio</span></label>
+          <label class="opt"><input type="radio" name="level" value="hard"><span>Difícil</span></label>
+        </fieldset>
+        <fieldset><legend>Jugadores</legend>
+          <label class="opt"><input type="radio" name="np" value="2" checked><span>2</span></label>
+          <label class="opt"><input type="radio" name="np" value="3"><span>3</span></label>
+          <label class="opt"><input type="radio" name="np" value="4"><span>4</span></label>
+        </fieldset>
+        <fieldset><legend>Expansión</legend>
+          <label class="opt"><input type="checkbox" name="exp" value="1"><span>Incluir cartas de la expansión<small>(60 cartas: eruditos, apostasía, antorchas…)</small></span></label>
+          <label class="opt"><input type="checkbox" name="promo" value="1"><span>Incluir las 5 cartas promo<small>(Funj Nomads, Zaporozhian Host, Báthory, Vespucci, Podestà de Venecia)</small></span></label>
+          <label class="opt"><input type="checkbox" name="bk" value="1"><span>Variante de bancarrota<small>(G6: sin florín de emporio; quiebra = eliminado)</small></span></label>
+        </fieldset>
+        <fieldset id="fsBal"><legend>Equilibrio (opcional, no es del libro)</legend>
+          <label class="opt"><span>Florines de ventaja<small>para igualar niveles entre jugadores</small></span>
+            <select name="hc"><option value="0" selected>Ninguna</option><option value="1">+1 para ti (jugador 1)</option><option value="2">+2 para ti</option><option value="3">+3 para ti</option><option value="-1">+1 para cada rival</option><option value="-2">+2 para cada rival</option><option value="-3">+3 para cada rival</option></select></label>
+          <label class="opt"><input type="checkbox" name="fb" value="1"><span>Compensar al que sale primero<small>(+1 florín; en 4 jugadores el primero gana menos)</small></span></label>
+        </fieldset>
+        <fieldset><legend>Tu banca</legend>
+          <div id="banks" class="banks"></div>
+        </fieldset>
+        <button class="btn primary big" type="submit">Comenzar partida</button>
+      </form>
+      <div class="home-links">
+        <button class="link" id="btnTut" type="button"><b>Aprender a jugar</b></button>
+        <button class="link" id="btnRules" type="button">Reglamento</button>
+        <button class="link" id="btnBrain" type="button">Cerebro de la IA</button>
+        <button class="link" id="btnInstall" type="button" hidden>Instalar app</button>
+        <div id="offState" class="off" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partida -->
+  <section id="game" class="screen" hidden>
+    <header id="topbar">
+      <button class="icon" id="btnMenu" title="Menú" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <div id="turnInfo"></div>
+      <div id="players"></div>
+      <div id="victs"></div>
+    </header>
+    <div id="main">
+      <div id="boardWrap">
+        <div id="board"></div>
+        <div id="boardTools">
+          <button class="icon" data-z="+">＋</button><button class="icon" data-z="-">－</button><button class="icon" data-z="0">⤢</button>
+          <button class="icon" id="btnVid" title="Ver otra vez lo que hizo el rival en su último turno" aria-label="Repetir el último turno del rival"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-video"/></svg></button><button class="icon" id="btnSpd" title="Velocidad de la cámara de la IA y de la repetición" aria-label="Velocidad">×1</button><button class="icon" id="btnUndo" hidden aria-label="Deshacer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-undo"/></svg><b id="undoN"></b></button><button class="icon" id="btnHL" title="Resaltar jugadas del rival">◐</button>
+        </div>
+        <div id="banner" hidden></div>
+        <div id="replay" hidden></div>
+        <div id="cfbar" hidden></div>
+        <div id="coach" hidden></div>
+        <div id="lsBar"><div id="lsPrompt"></div><button class="btn primary" id="lsBtn">Acciones ▾</button></div>
+        <div id="lsMenu" hidden></div>
+      </div>
+      <aside id="side">
+        <div id="grip" role="separator" aria-label="Arrastra para cambiar la altura"></div>
+        <button class="icon" id="lsClose" title="Cerrar">✕</button>
+        <nav id="tabs">
+          <button data-tab="market" class="on">Mercado</button>
+          <button data-tab="tab">Muestrarios</button>
+          <button data-tab="log">Registro</button>
+        </nav>
+        <div id="pMarket" class="pane on"></div>
+        <div id="pTab" class="pane"></div>
+        <div id="pLog" class="pane"></div>
+      </aside>
+    </div>
+    <footer id="dock">
+      <nav id="navBar"><button class="navb mk" data-nav="market"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-market"/></svg> Mercado <b>▲</b></button><button class="navb" data-nav="tab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-scroll"/></svg> Muestrarios</button><button class="navb" data-nav="log"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-log"/></svg> Registro</button></nav>
+      <div id="prompt"></div>
+      <div id="hand"></div>
+      <div id="actions"></div>
+    </footer>
+  </section>
+
+  <div id="sheet" hidden></div>
+  <div id="modal" hidden></div>
+  <div id="cover" hidden></div>
+  <div id="toast" hidden></div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/engine2.js"></script>
+<script src="js/engine3.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/describe.js"></script>
+<script src="js/net.js"></script>
+<script src="js/tutor.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

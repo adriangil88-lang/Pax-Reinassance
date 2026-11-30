@@ -1,0 +1,106 @@
+PAX RENAISSANCE DIGITAL
+=======================
+Cómo usarlo
+1. Sube esta carpeta a cualquier hosting estático con HTTPS (GitHub Pages, Netlify, Cloudflare Pages...)
+   o pruébalo en local:  python3 -m http.server 8000   y abre http://localhost:8000
+   (Debe servirse por HTTP(S); abierto con doble clic desde archivo no funcionan la IA en segundo plano ni la instalación.)
+2. En el móvil: abre la URL en Chrome (Android: menú > "Instalar app") o Safari (iOS: Compartir > "Añadir a pantalla de inicio").
+   Después funciona sin conexión.
+Modos: contra la IA (fácil / medio / difícil) o contra otro humano en el mismo dispositivo (pantalla de relevo para ocultar la mano).
+La IA es una red neuronal entrenada por autojuego; sigue aprendiendo de tus partidas (se guarda en el navegador) y puedes entrenarla desde "Cerebro de la IA".
+Las jugadas del rival se resaltan en el mapa (botón ◐ para activar/desactivar; toca una línea del registro para ver su efecto).
+
+Opciones
+- Menú ☰ > "Confirmar mis acciones" (desactivado por defecto): muestra un resumen con Confirmar/Cancelar antes de ejecutar cada acción; vale también en el modo de dos jugadores.
+
+Limitaciones conocidas
+- Juego base y expansión (59 cartas con eruditos, apostasía y antorchas; casilla "Incluir cartas de la expansión" al empezar) implementados según el reglamento.
+- Si una carta de la expansión no tiene reglas claras en el reglamento (p. ej. cómo se combinan dos efectos que duplican), se ha seguido el espíritu del diseño: los efectos se suman.
+- Datos de cartas transcritos visualmente del .vmod y revisados una segunda vez contra las imágenes (agentes, operaciones, prestigios); aun así pueden quedar errores menores en iconos pequeños.
+- Variante opcional de bancarrota (G6) disponible con su casilla al empezar.
+- Humano vs humano es por turnos en un mismo dispositivo (no online).
+
+REGLAMENTO: botón "Reglamento" (inicio y menú ☰): índice por secciones, buscador con resaltado, texto y páginas originales del PDF con zoom. Funciona sin conexión una vez instalada.
+
+FAQ: en el diálogo de confirmación hay un botón "📖 Reglas", y en las listas de opciones un "?" por opción, que abren un popup con las reglas del reglamento aplicables a esa acción antes de ejecutarla.
+
+PARTIDAS DE 3-4 JUGADORES: tras las jugadas de varias IAs, el aviso lista a cada una con su color y nº de jugadas; las jugadas se resaltan en el mapa con el color de cada jugador y puedes tocar una IA para ver solo las suyas. El Registro marca todas las jugadas nuevas.
+
+JUGAR SIN CONEXIÓN: abre la app una vez con internet (servida por http/https, p. ej. alojada o con un servidor local) y deja que ponga "Disponible sin conexión" en la pantalla de inicio (descarga ~15 MB). Después funciona sin red, instalada o en el navegador, incluida la IA, el reglamento y el aprendizaje. Si regeneras archivos, ejecuta tools/make_sw.py para actualizar la lista de caché. No funciona abriendo index.html con doble clic (file://), el navegador bloquea el service worker.
+
+MÓVIL EN HORIZONTAL: el mapa ocupa toda la pantalla; botón "Acciones ▾" (abajo a la derecha) abre un desplegable con jugar carta, comprar, vender, Ops, ferias, victoria, pasar, y accesos a Mercado/Muestrarios/Registro (panel lateral). En vertical se mantiene el diseño con panel inferior.
+
+ONLINE (WebRTC directo, sin servidor de partida): en el inicio elige "Online con otro dispositivo" (2 jugadores). El anfitrión pulsa "Crear partida" y envía el código al invitado; el invitado pulsa "Unirme", pega el código y devuelve su respuesta; el anfitrión la pega y pulsa Conectar. Después se juega en tiempo real. Si se corta la conexión: menú ☰ → "Reconectar con el rival" (o "Continuar" al reabrir la app) e intercambiar códigos de nuevo; se reanuda desde el estado del anfitrión.
+Límites: ambos deben tener la app abierta; entre redes distintas usa el servidor STUN público de Google solo para descubrir la IP (en la misma wifi no hace falta internet); con algunos NAT estrictos puede no conectar (haría falta un servidor TURN); cada dispositivo guarda el estado completo, así que las manos ocultas no están protegidas frente a un cliente manipulado (juego entre amigos).
+
+AUDITORÍA: node tools/audit.js [partidas por configuración] simula IA vs IA (2-4 jugadores, base/expansión/bancarrota, niveles mezclados) comprobando invariantes, jugadas legales, serialización y determinismo (replay). Resultado actual en AUDITORIA_resultado.txt (1080 partidas, 0 incidencias).
+
+EQUILIBRIO (opcional, no es del libro): en el inicio, "Florines de ventaja" (+1..+3 para ti o para cada rival) y "Compensar al que sale primero" (+1 florín). Por defecto desactivado: las reglas son las del libro. Sirve para igualar niveles o compensar que en 4 jugadores el primero gana algo menos (medido con IA difícil). La IA se reentrenó (nueva red base: 30-20 frente a la anterior en 50 partidas a 2 jugadores); la victoria imperial sigue siendo la más frecuente en 3-4 jugadores (~50-55
+EQUILIBRIO (opcional, no es del libro): en el inicio, "Florines de ventaja" (+1..+3 para ti o para cada rival) y "Compensar al que sale primero" (+1 florín). Por defecto desactivado: las reglas son las del libro. La IA se reentrenó (nueva red base: 30-20 frente a la anterior en 50 partidas a 2 jugadores). La victoria imperial sigue siendo la más frecuente en 3-4 jugadores (~50-55 por ciento); el reentrenamiento no la redujo de forma apreciable.
+
+TUTORIAL (Aprender a jugar)
+- Botón "Aprender a jugar" en el inicio y "Tutorial" en el menú ☰ de la partida.
+- 17 lecciones + examen de repaso breves con imágenes reales de cartas/piezas y un test al final (progreso guardado en el dispositivo).
+- "Partida guiada": 2 jugadores contra IA fácil con un cuadro "Entrenador" que explica en cada momento qué puedes hacer
+  (acciones que quedan, opciones legales, pasos pendientes de Ops/Agentes/batalla...). Se puede ocultar y activar/desactivar
+  también en cualquier partida desde el menú ☰ ("Entrenador").
+- Los consejos de la lección 11 y las sugerencias del entrenador son orientativos, no reglas del libro.
+- Misiones guiadas sobre el mapa (7 pasos con objetivo resaltado: la casilla/carta/ciudad parpadea en verde): en "Aprender a jugar" → 🎯 Misiones. Partida real con 5 misiones en orden (comprar, jugar y colocar Agente,
+  convocar Feria, hacer una Op, vender). El juego solo admite la acción pedida en cada misión y el entrenador la explica;
+  si una misión no es posible en ese momento (p. ej. sin Ops disponibles) se salta.
+
+REVISIÓN DE DATOS DE CARTAS (nov 2026)
+- Revisadas una a una las 151 cartas (agentes, prestigio, ubicación, bombas, Ops, habilidades), las 10 cartas de Imperio (Rey/República),
+  las 20 caras del mapa (ciudades y piezas), fronteras, rutas comerciales y concesiones iniciales contra las imágenes.
+- Corregido: caballos BLANCOS que estaban como negros (el caballo blanco se dibuja con cuerpo negro y cara blanca) en 13 cartas
+  (49,51,52,53,55,56,57,58,59,60,213,247,249) y en 6 ciudades del mapa (Anjou, París, Lyon, Budapest, Caffa, Venecia lado A).
+- Corregido: las imágenes de las cartas de Imperio no correspondían al Imperio correcto (orden distinto de archivos).
+- IA reentrenada (nov 2026) con los datos corregidos de cartas y expansión: gana 60-40 (100 partidas) a la red anterior.
+
+ADAPTACION DE LA IA (nivel Medio y Difícil)
+- Dentro de la partida: la IA calcula lo cerca que está cada rival de cada victoria y frena con prioridad al que está a punto de ganar (umbral 0,8). Además pondera más las victorias que más has perseguido en partidas anteriores (perfil guardado en tu dispositivo: pr_profile).
+- Entre partidas: sigue aprendiendo con su red (TD) como antes.
+- Honestidad: en pruebas IA contra IA (hasta 500 partidas) esta adaptación es neutra (≈49–51 %); no se ha medido mejora contra humanos reales.
+
+CARTAS PROMO (nuevo)
+- Casilla "Incluir las 5 cartas promo" al empezar: Funj Nomads, Zaporozhian Host, Elizabeth Báthory (dama con "Represalias populares": se descarta para lanzar una revuelta de campesinos en Hungría), Amerigo Vespucci y Podestà de Venecia (una feria comercial por turno sin gastar acción). Salen del módulo original (BGG01–05).
+
+
+REVISIÓN DE REGLAS
+Ver REGLAS.md (82 pruebas, tools/rules_test.js). Corregido: pasar siempre disponible, florín en carta = no comprable ese turno, cambio de comercio somete piezas, y el jugador elige bajas/asentamiento/emancipación.
+
+FAQ aplicadas: Vasallo en casilla propia (Alfiles), prestigio de damas solteras en L3/L5/L6, damas vendibles.
+
+INTERFAZ MÓVIL VERTICAL (rediseño)
+Mapa protagonista arriba; Mercado/Muestrarios/Registro en una hoja inferior que se abre desde la barra de navegación; barra de acciones con iconos al alcance del pulgar; dos puntos = acciones que te quedan; guía de una línea; ficha de carta con texto en español (agentes, prestigio, ops, habilidad).
+
+GUARDAR Y REPETICIÓN
+Menú ☰: «Guardar partida» (hasta 6 ranuras), «Partidas guardadas» (cargar, borrar, exportar/importar archivo .json) y «Repetición de las jugadas del rival» (paso a paso, con reproducción automática, resaltando cada jugada en el mapa; alcance: desde tu última jugada, últimos 3 turnos o todo el registro). Además se guarda solo tras cada jugada.
+
+=== Mejoras de interfaz móvil (ronda 3) ===
+- Mapa: al tocar una elección en el mapa (colocar pieza, leva, objetivo…) la cámara se acerca sola a esa zona y vuelve a la vista general al terminar. Las zonas táctiles de ciudades y fronteras son de al menos ~44 px reales.
+- Decisiones: con dos toques (activado por defecto en móvil; menú ☰ → "Confirmar con 2º toque"). El primer toque resalta la opción en el mapa y la enfoca; el segundo (o el botón Confirmar) la ejecuta.
+- Gestos: la hoja inferior se arrastra (cerrada / media / completa, con inercia); doble toque en el mapa acerca o vuelve a la vista general; deslizar hacia abajo cierra la hoja de decisión y las ventanas.
+- Animaciones: carta que vuela del mercado a la mano o al rival, florines +/- sobre el jugador, piezas nuevas que aparecen con un pequeño rebote, aviso breve de la jugada de la IA. Respetan "reducir movimiento" del sistema.
+- Rendimiento: las listas de jugadas se calculan una vez por jugada y cada panel solo se repinta si cambia.
+- Sistema visual: iconos propios en lugar de emojis; símbolo por jugador (círculo, triángulo, cuadrado, rombo) además del color, también en los anillos del mapa; botones desactivados con más contraste; sonidos cortos (menú ☰ → Sonidos) en lugar de vibración, que iOS no permite en webs.
+
+=== Adaptación a cualquier pantalla ===
+- Móvil vertical (hasta 700 px): mapa + hoja inferior arrastrable; ajustes para pantallas pequeñas (iPhone SE, 320-380 px) y bajas (<640 px de alto).
+- Móvil horizontal: mapa a pantalla completa con menú de acciones.
+- iPad / tablet vertical: mapa arriba y panel (mercado, muestrarios, registro) fijo debajo.
+- iPad / tablet horizontal y ordenador: mapa a la izquierda y panel a la derecha (hasta 440 px; 520 px en pantallas grandes).
+- Probado en 320×568, 375×667, 393×852, 430×932, 768×1024, 834×1194, 1024×768, 1366×768, 1920×1080 y horizontales de móvil, sin desbordes.
+
+NOVEDADES (v35)
+- IA: elige al azar entre jugadas de valor igual (la dura solo entre empates, para no perder fuerza); media/fácil ya son estocásticas; además mira la mejor réplica del rival (media 2, dura 4).
+- Botón de vídeo: revé el último turno del rival a ×1 o ×½ (botón de velocidad dentro de la repetición).
+- Turno de la IA: la cámara te lleva a donde actúa; velocidad ×1/×½ en el botón del mapa o en el menú; se puede desactivar la cámara guiada.
+- Deshacer: botón en el mapa durante tu turno; llega hasta justo antes de una acción que revele cartas del mazo (azar) o de que el rival decida algo. La pila se pierde al recargar.
+
+DOCUMENTOS (v37)
+- Menú/Inicio > Reglamento abre el visor de PDFs: desplegable con los documentos del proyecto (Reglamento 21 págs. y Guía rápida del módulo 3 págs.) y la opción «Buscar en todos».
+- Buscador de palabras (ignora tildes y mayúsculas, acepta frases): resalta las coincidencias sobre la página, ▲▼ navegan y «Lista» muestra todos los resultados con contexto.
+
+SIN CONEXIÓN (v38)
+- La pantalla de inicio muestra «Descargando… %» y, al terminar, «✔ Todo descargado · ya puedes jugar sin conexión». El service worker reintenta los archivos que falten.
