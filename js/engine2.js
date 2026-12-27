@@ -43,6 +43,7 @@ PR.discardCard = function (S, u) {
 PR.sellValue = function (S, p, u) {
   const f = PR.findCard(S, u);
   if (f && !PR.silenced(S, f.p, f.side, f.slot) && PR.cardHas(u, 'sell4')) return 4;
+  if (!f && PR.cardHas(u, 'sell4')) return 4; // Rescate: «Vende esta carta por 4»; en la mano no hay Alfil que la silencie (texto de la carta)
   if (f && f.j === 0 && f.slot.c.some(x => !isEmp(x) && CBY[x].kind === 'queen') && f.slot.c.length >= 2 && isEmp(u)) return 4; // pareja coronada
   return 2;
 };
@@ -84,14 +85,17 @@ PR.regime = function (S, p, i, how, lordIdx) {
   if (how === 'flip') {
     const f = PR.findCard(S, uidE(i));
     const nf = e.face === 'K' ? 'R' : 'K';
+    const wasVassal = e.lord != null; // un Vasallo ocupa su propia casilla (junto a su Soberano): pasa como República al extremo de su lado (glosario: Cambio de Régimen)
     if (f.j === 0) { // se pierden Damas y Vasallos
       for (let k = f.slot.c.length - 1; k >= 1; k--) { const uu = f.slot.c[k]; if (isEmp(uu)) resetEmpire(S, eIdx(uu)); else delete S.queenOf[uu]; }
       f.slot.c.length = 1;
+      dropVassals(S, i);
       e.face = nf; e.lord = null;
-    } else { // era Vasallo: pasa a la posición exterior
-      const bishop = null; f.slot.c.splice(f.j, 1);
+      if (wasVassal) { const sl = S.pl[f.p][f.side]; sl.splice(sl.indexOf(f.slot), 1); S.pl[p][tabSide(i)].push(f.slot); }
+    } else { // (defensivo) carta colgada de otra casilla
+      f.slot.c.splice(f.j, 1);
       e.face = nf; e.lord = null;
-      S.pl[p][tabSide(i)].push({ c: [uidE(i)], b: bishop });
+      S.pl[p][tabSide(i)].push({ c: [uidE(i)], b: null });
     }
     log(S, p, `${nm} cambia de régimen y pasa a ser ${nf === 'K' ? 'Reino' : 'República'}`, [{ k: 'emp', i }]);
     return;

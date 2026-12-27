@@ -49,3 +49,26 @@ Falsos positivos del oráculo corregidos: reserva de piezas agotada (Leva por im
 
 ## Límites (LIM3-1…7, dentro del oráculo)
 Contenido exacto de iconos sin fuente textual · Ops con `twoops`/`cipher` · Ops de los Imperios (DATA.KINGS/REPUB) · marcas «mar» de las Fronteras · IA/UI/vídeo/PDF.
+
+---
+# 4ª auditoría — oráculo nº 4 (`audit/oracle4.js`)
+
+`node audit/oracle4.js [partidas=60] [semilla=1]` · `ALLMUT=1` (20 mutantes, lista `MUTANTS4` en oracle.js).
+**Fuente independiente nueva:** el texto IMPRESO en las imágenes de las cartas del módulo (leídas una a una: 31 cartas de expansión con habilidad + 3 antorchas), la ayuda de feria/vender/victoria y el glosario «Regime Change» del módulo.
+Además de partidas IA/aleatorias con siembra (cada jugador recibe una carta con habilidad en mano o muestrario, con concesiones en las rutas), hay escenarios dirigidos (400 ferias, 600 batallas, 500 cambios de régimen).
+
+## Qué cubre
+- **N0** tabla de habilidades y antorchas de las 34 cartas vs DATA · **N1** valor de venta (Rescate ×4, pareja coronada) · **N2** feria con concesiones dobles (Cabo de Buena Esperanza, Renombre) y bancarrota fuera · **N3** recuentos de victoria (repúblicas con Academia/Epicureísmo, Ley con Patronazgo, Concesiones con Astronomía) y coste de 2 acciones con antorcha · **N4** límite de mano/compra · **N5** Fortificaciones y Galeras (acción gratuita) · **N6** Dos Ops · **N7** Contrarreforma y Maquiavelismo · **N8** Batallas con Urbanización, Rodas y Estado Tampón (modelo propio de atacantes/defensores) · **N9** marcas de mar de las 13 Fronteras · **N10** Cambio de Régimen (tomar, girar, Vasallo) · **N11** marcos de concesión y colocación tras el cambio.
+
+## Fallos reales del motor corregidos (2)
+1. **Rescate (`sell4`: Conquistadores, Cem, Robo de la Sagrada Corona, Reichskrone):** vendidas desde la MANO daban 2 florines; el texto de la carta dice «Vende esta carta por 4». Ahora 4 en mano (en muestrario sigue valiendo si no está silenciada por un Alfil). El oráculo 1 compartía el mismo error (E3) y se corrigió también.
+2. **Cambio de régimen al girar un imperio propio:** (a) un Vasallo girado no pasaba a la posición exterior de su lado (el glosario dice «como República a su posición más exterior») porque su casilla propia se trataba como soberano; (b) al girar un Soberano los Vasallos no se descartaban (el glosario: «descartar Damas y Vasallos con sus fichas»). Corregido en `PR.regime`.
+
+## Falsos positivos del oráculo corregidos
+Prestigio de Reyes/Repúblicas es una lista; antorchas de cartas base (231/249/258) añadidas a la tabla tras leer sus imágenes; acción gratuita de la feria se observa por el contador de acciones (el marco ya se cierra); el lado del muestrario de un Vasallo es el de su Soberano.
+
+## Límites (LIM4-1…9, dentro del oráculo con contador)
+Tabla de habilidades transcrita a mano (cartas 247, 303, 305 sin imagen) · concesiones ×2 acumulables (suma ×3 vs producto ×4: ambiguo, el motor suma) · feria en bancarrota (la cubre el oráculo 1) · marcas de mar contrastadas por muestreo de píxeles (1-2 y 3-8 con poca agua en el borde) · objetivos exactos de Ops ajenas con Criptografía/Dos Ops · Urbanización sólo para el que inicia la batalla (ambiguo) · batallas con reserva agotada (sólo la defensa) · IA/UI/PDF.
+
+## Resultado
+Semillas 1–12 × 300 partidas: 0 violaciones; 20/20 mutantes detectados; oráculos 1–3 y sus mutantes sin regresión. ≈ 5 s por 300 partidas (oráculo 4).

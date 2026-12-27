@@ -1,0 +1,81 @@
+{
+ "cover": {
+  "N0": 70,
+  "N9": 14,
+  "N2-escenario": 400,
+  "N2-doble": 444,
+  "N2": 23190,
+  "N5": 8346,
+  "N2-spice2x": 115,
+  "N8": 2988,
+  "N8-urban": 338,
+  "N8-buffer": 286,
+  "N8-rhodes": 47,
+  "N10": 11888,
+  "N10-take-libre": 825,
+  "N10-vasallo": 885,
+  "N10-take-rival": 201,
+  "N10-escenario": 500,
+  "N10-flip-vasallo": 106,
+  "N10-flip-soberano": 114,
+  "N-siembra": 240,
+  "N4": 17309,
+  "N7": 33052,
+  "N6": 17155,
+  "N3": 272989,
+  "N1": 2249,
+  "N11": 718,
+  "N-siembra-muestrario": 131,
+  "N2-bancarrota-omitida": 1842,
+  "N5-galeras": 6,
+  "N-siembra-concesion": 42
+ },
+ "viol": {},
+ "limits": [
+  [
+   "LIM4-1",
+   "Tabla de habilidades (N0): transcrita a mano de las imágenes de las cartas del módulo (sin OCR fiable); cubre las 31 cartas de expansión con habilidad impresa. Cartas 247 (Wolf of Rimini), 303 (Báthory) y 305 (Podestà de Venecia) no tienen imagen en el módulo: sin fuente.",
+   "N0"
+  ],
+  [
+   "LIM4-2",
+   "Concesiones dobles acumulables: Cabo de Buena Esperanza (×2 en ferias de las Islas de las Especias) y Renombre del Mecenas (×2 en ferias y votos) sobre el MISMO propietario: ni libro ni cartas dicen si suman (×3) o multiplican (×4). El motor suma (×3); el oráculo modela lo mismo (ambigüedad → filosofía del diseño: bonificaciones aditivas). Cubierto como «N2-doble».",
+   "N2-doble"
+  ],
+  [
+   "LIM4-3",
+   "Ferias en variante de bancarrota: la comprobación detallada la hace el oráculo 1 (G6); aquí se omite.",
+   "N2-bancarrota-omitida"
+  ],
+  [
+   "LIM4-4",
+   "Fronteras de mar (N9): contrastadas con el muestreo de píxeles del borde de las imágenes de mapa (azul agua); 1-2 y 3-8 tienen poca superficie de agua en el borde y se dieron por válidas por inspección visual.",
+   "N9"
+  ],
+  [
+   "LIM4-5",
+   "Ops de Dos Ops/Criptografía: el oráculo verifica la apertura de marcos (N6) y la acción gratuita (N5), no el conjunto exacto de objetivos de la Op ajena (lo hace el oráculo 3 para Ops normales).",
+   "N6"
+  ],
+  [
+   "LIM4-8",
+   "Urbanización (Ferrara): el texto dice «una ficha blanca en Venecia cuenta ×2 en todas las Batallas» sin decir «tus»; el motor (y el oráculo) la aplican sólo a las batallas que inicia el dueño de la carta, como el resto de habilidades personales (las globales dicen «all players»). Ambigüedad documentada.",
+   "N8-urban"
+  ],
+  [
+   "LIM4-9",
+   "Batallas con agentes y reserva de piezas agotada: se compara sólo la defensa (Gestión de Piezas).",
+   "N8-agentes-reserva-omitido"
+  ],
+  [
+   "LIM4-6",
+   "Apostasía con Epicureísmo (apoImm), Genocidio, Ragusa, Rodas, Urbano y Estado Tampón: verificadas por los oráculos 1–3 (apostasía, batallas, piratas, adyacencia); aquí sólo se comprueba que la tabla impresa coincide.",
+   null
+  ],
+  [
+   "LIM4-7",
+   "IA, interfaz, vídeo, deshacer y PDFs: fuera de alcance.",
+   null
+  ]
+ ]
+}

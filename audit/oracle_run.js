@@ -2,7 +2,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 if (process.env.ALLMUT) { // prueba de mutación: rompe cada regla a propósito y exige que el oráculo la detecte
-  const cp = require('child_process'); const names = Object.keys(require('./oracle.js').MUTANTS); let miss = 0;
+  const cp = require('child_process'); const OR = require('./oracle.js'); const names = Object.keys(OR.MUTANTS).filter(n => !(OR.MUTANTS3 || []).includes(n) && !(OR.MUTANTS4 || []).includes(n)); let miss = 0;
   for (const n of names) {
     const r = cp.spawnSync('node', [path.join(__dirname, 'oracle.js'), '200', '3'], { env: { ...process.env, ALLMUT: '', MUTATE: n }, encoding: 'utf8' });
     const ids = (r.stdout.match(/^ [A-Za-z0-9.-]+ +×\d+/gm) || []).map(x => x.trim().replace(/ +/g, ' '));

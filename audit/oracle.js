@@ -12,6 +12,27 @@ const MAXSTEPS = +(process.env.MAXSTEPS || 1500);
 
 /* ---------- carga del motor en un contexto aislado (con mutaciones opcionales) ---------- */
 const MUTANTS = {
+  // --- mutantes del oráculo 4 ---
+  sell4Hand: ['engine2.js', "if (!f && PR.cardHas(u, 'sell4')) return 4;", "if (false) return 4;"],
+  sell4Tab: ['engine2.js', "PR.cardHas(u, 'sell4')) return 4;\n  if (!f", "PR.cardHas(u, 'sell4')) return 3;\n  if (!f"],
+  spice2xOff: ['engine3.js', "(spice && PR.hasAbility(S, b.o, 'spice2x') ? 1 : 0)", "0"],
+  renownFair: ['engine3.js', "(PR.hasAbility(S, b.o, 'renown') ? 1 : 0);\n        const take", "0;\n        const take"],
+  torchCost: ['engine.js', "c = 2; });\n  return c;", "c = 1; });\n  return c;"],
+  repubVoff: ['engine.js', "cardHas(u, 'repubV') && !PR.silenced(S, pp, side, slot)) n++;", "false) n++;"],
+  patLawOff: ['engine.js', "PR.hasAbility(S, q, 'patLaw')", "false"],
+  astroOff: ['engine.js', "PR.hasAbility(S, q, 'astro')", "false"],
+  handUnl: ['engine.js', "PR.hasAbility(S, p, 'hand') ? 99 : 2", "2"],
+  fortFree: ['engine3.js', "{ S.freeAct = true; log(S, p, `Fortificaciones", "{ log(S, p, `Fortificaciones"],
+  galleysPaid: ['engine3.js', "a.gal = 1; S.freeAct = true;", "a.gal = 1;"],
+  twoopsOne: ['engine3.js', "const both = PR.hasAbility(S, p, 'twoops') &&", "const both = false &&"],
+  urbanOff: ['engine2.js', "PR.hasAbility(S, p, 'urban')) return 2;", "false) return 2;"],
+  rhodesOff: ['engine2.js', "rc === 'w' && PR.hasAbility(S, p, 'rhodes')", "false"],
+  bufferOff: ['engine.js', "(PR.buffer(S) && ((a === 1", "(false && ((a === 1"],
+  rhodesAllTypes: ['engine2.js', "x.c === 'w' && x.t === 'r').map(x => ({ ...x, adj: true })));\n    def", "x.c === 'w').map(x => ({ ...x, adj: true })));\n    def"],
+  flipNoDropVassals: ['engine2.js', "      f.slot.c.length = 1;\n      dropVassals(S, i);", "      f.slot.c.length = 1;"],
+  flipVassalStays: ['engine2.js', "if (wasVassal) { const sl", "if (false) { const sl"],
+  takeFace: ['engine2.js', "placeIndependent(S, p, i, 'K', bishop);", "placeIndependent(S, p, i, 'R', bishop);"],
+  vassalLord: ['engine2.js', "e.owner = p; e.lord = lordIdx;", "e.owner = p; e.lord = null;"],
   // --- mutantes del oráculo 3 ---
   apoNoop: ['engine3.js', "for (const u of all) { const n = cname(u);", "for (const u of []) { const n = cname(u);"],
   shiftSpice: ['engine3.js', "S.disc.w = ['trebizond'];", "S.disc.w = ['spice'];"],
@@ -210,5 +231,5 @@ function checkConservation(S, before0, id0) {
 }
 
 module.exports = { PR, DATA, ctx, clone, viol, cover, eq, ok, VIOL, COVER, RULE, WEST, EAST, BORDERS, bordersOfCard, bCards, bKey, adj, isEmpU, empOf, CARD, REL, hasAb, eachSlot, eachCard, anyAbility, silenced, immuneOwner,
-  checkSetup, checkConservation, coinsTotal, pieceCensus, setTag: t => curTag = t, setDump: d => dumpState = d, setGame: (g, s) => { curGame = g; curStep = s; }, MAXSTEPS, NG, SEED0, POLICY, ONLY, MUTATE, MUTANTS, MUTANTS3: ['apoNoop', 'shiftSpice', 'shiftNoPrestige', 'taxPay', 'agentDisplace', 'corsairSame', 'siegeNoPirate', 'commerceNoTake', 'campaignSelf', 'beheadSelf', 'inquisitorPac', 'taxCityFree'] };
+  checkSetup, checkConservation, coinsTotal, pieceCensus, setTag: t => curTag = t, setDump: d => dumpState = d, setGame: (g, s) => { curGame = g; curStep = s; }, MAXSTEPS, NG, SEED0, POLICY, ONLY, MUTATE, MUTANTS, MUTANTS4: ['flipNoDropVassals', 'flipVassalStays', 'takeFace', 'vassalLord', 'urbanOff', 'rhodesOff', 'bufferOff', 'rhodesAllTypes', 'sell4Hand', 'sell4Tab', 'spice2xOff', 'renownFair', 'torchCost', 'repubVoff', 'patLawOff', 'astroOff', 'handUnl', 'fortFree', 'galleysPaid', 'twoopsOne'], MUTANTS3: ['apoNoop', 'shiftSpice', 'shiftNoPrestige', 'taxPay', 'agentDisplace', 'corsairSame', 'siegeNoPirate', 'commerceNoTake', 'campaignSelf', 'beheadSelf', 'inquisitorPac', 'taxCityFree'] };
 if (require.main === module) require('./oracle_run.js');

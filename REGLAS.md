@@ -87,6 +87,8 @@
 | GL-Soberano | Vasallo: la carta del Rey vencido va bajo el conquistador; Damas y Vasallos del vencido se descartan | probada |
 | GL-Intra | campaña Intra-Soberano: sin Cambio de Régimen (el Soberano contra su Vasallo) | probada |
 | GL-Vasallo | un Vasallo no puede hacer campaña contra su Soberano | probada |
+| CR-Rescate | cartas con «Vende esta carta por 4» (Conquistadores, Cem, Robo de la Corona, Reichskrone): 4 florines también vendidas desde la mano (4ª auditoría) | probada |
+| GL-Régimen | cambio de régimen propio: un Vasallo pasa como República a la posición más exterior de su lado; al girar un Soberano se descartan sus Vasallos y Damas (4ª auditoría) | probada |
 | GL-Gestión | Gestión de Piezas: si no quedan Piezas se retiran de Sometidas o del mapa | probada |
 | GL-Adyacente | Imperios adyacentes: comparten frontera o están en diagonal | probada |
 | GL-Estado Tampón | Estado Tampón anula la adyacencia Portugal–Francia | probada |

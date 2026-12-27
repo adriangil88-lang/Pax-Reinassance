@@ -130,6 +130,7 @@ function checkSell(B, m, A) {
   if (!isEmpU(m.u)) { /* sell4: habilidad de la propia carta si no está silenciada */ }
   const f = (() => { let r = null; eachCard(B, (u, pp, side, i, j, sl) => { if (u === m.u) r = { pp, side, sl, j }; }); return r; })();
   if (f && hasAb(m.u, 'sell4') && !silenced(B, f.pp, f.side, f.sl)) val = 4;
+  if (!f && hasAb(m.u, 'sell4')) val = 4; // Rescate (cartas 49/116/x008/x042): «Vende esta carta por 4»; en la Mano no hay Alfil que la silencie (4ª auditoría)
   if (f && f.j === 0 && f.sl.c.length === 2) val = 4; // pareja coronada: 4 florines (E3)
   const d = A.pl[p].coins - B.pl[p].coins;
   if (O.anyAbility(B, ['alum2'])) { cover('E3-alum2-segunda-venta'); ok('E3', d === val || (d >= val + 2 && d <= val + 4), `venta de ${m.u} (con Monopolio del Alumbre: venta + segunda gratuita opcional)`); }
