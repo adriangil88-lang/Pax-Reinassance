@@ -1,0 +1,1730 @@
+{
+ "games": [
+  {
+   "steps": 113,
+   "over": "patronage",
+   "tn": 32,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 111,
+   "over": "patronage",
+   "tn": 42,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 125,
+   "over": "patronage",
+   "tn": 44,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 89,
+   "over": "patronage",
+   "tn": 32,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 117,
+   "over": "patronage",
+   "tn": 42,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 80,
+   "over": "patronage",
+   "tn": 32,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 124,
+   "over": "patronage",
+   "tn": 43,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 112,
+   "over": "patronage",
+   "tn": 43,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 109,
+   "over": "patronage",
+   "tn": 35,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 103,
+   "over": "patronage",
+   "tn": 36,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 111,
+   "over": "patronage",
+   "tn": 42,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 102,
+   "over": "patronage",
+   "tn": 35,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 112,
+   "over": "patronage",
+   "tn": 40,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 95,
+   "over": "holy",
+   "tn": 34,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 141,
+   "over": "patronage",
+   "tn": 47,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 102,
+   "over": "patronage",
+   "tn": 35,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 78,
+   "over": "patronage",
+   "tn": 30,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 100,
+   "over": "patronage",
+   "tn": 36,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 150,
+   "over": "patronage",
+   "tn": 49,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 88,
+   "over": "patronage",
+   "tn": 32,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 107,
+   "over": "patronage",
+   "tn": 39,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 79,
+   "over": "patronage",
+   "tn": 29,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 144,
+   "over": "patronage",
+   "tn": 51,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 113,
+   "over": "patronage",
+   "tn": 40,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 88,
+   "over": "patronage",
+   "tn": 31,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 119,
+   "over": "imperial",
+   "tn": 44,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 130,
+   "over": "patronage",
+   "tn": 48,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 88,
+   "over": "patronage",
+   "tn": 31,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 102,
+   "over": "patronage",
+   "tn": 35,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 73,
+   "over": "patronage",
+   "tn": 29,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 119,
+   "over": "patronage",
+   "tn": 43,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 96,
+   "over": "patronage",
+   "tn": 37,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 89,
+   "over": "patronage",
+   "tn": 32,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 120,
+   "over": "patronage",
+   "tn": 41,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 100,
+   "over": "holy",
+   "tn": 36,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 72,
+   "over": "patronage",
+   "tn": 28,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 97,
+   "over": "patronage",
+   "tn": 35,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 82,
+   "over": "patronage",
+   "tn": 30,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 143,
+   "over": "patronage",
+   "tn": 49,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 100,
+   "over": "patronage",
+   "tn": 39,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 93,
+   "over": "patronage",
+   "tn": 33,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 110,
+   "over": "patronage",
+   "tn": 42,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 121,
+   "over": "patronage",
+   "tn": 44,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 96,
+   "over": "patronage",
+   "tn": 35,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 121,
+   "over": "patronage",
+   "tn": 40,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 69,
+   "over": "patronage",
+   "tn": 26,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 151,
+   "over": "patronage",
+   "tn": 49,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 66,
+   "over": "imperial",
+   "tn": 24,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 89,
+   "over": "patronage",
+   "tn": 32,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 109,
+   "over": "patronage",
+   "tn": 39,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 133,
+   "over": "patronage",
+   "tn": 49,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 93,
+   "over": "patronage",
+   "tn": 32,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 124,
+   "over": "patronage",
+   "tn": 45,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 75,
+   "over": "patronage",
+   "tn": 29,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 138,
+   "over": "patronage",
+   "tn": 46,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 124,
+   "over": "patronage",
+   "tn": 46,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 102,
+   "over": "patronage",
+   "tn": 36,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 112,
+   "over": "globe",
+   "tn": 38,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 142,
+   "over": "patronage",
+   "tn": 51,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 96,
+   "over": "patronage",
+   "tn": 33,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 124,
+   "over": "patronage",
+   "tn": 42,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 93,
+   "over": "patronage",
+   "tn": 33,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 117,
+   "over": "patronage",
+   "tn": 43,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 99,
+   "over": "patronage",
+   "tn": 35,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 79,
+   "over": "patronage",
+   "tn": 30,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 94,
+   "over": "patronage",
+   "tn": 37,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 136,
+   "over": "patronage",
+   "tn": 46,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 92,
+   "over": "patronage",
+   "tn": 35,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 120,
+   "over": "patronage",
+   "tn": 42,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 81,
+   "over": "patronage",
+   "tn": 31,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 153,
+   "over": "patronage",
+   "tn": 47,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 93,
+   "over": "patronage",
+   "tn": 35,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 84,
+   "over": "patronage",
+   "tn": 29,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 121,
+   "over": "patronage",
+   "tn": 45,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 121,
+   "over": "patronage",
+   "tn": 42,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 86,
+   "over": "globe",
+   "tn": 29,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 137,
+   "over": "patronage",
+   "tn": 44,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 63,
+   "over": "patronage",
+   "tn": 25,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 172,
+   "over": "patronage",
+   "tn": 52,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 83,
+   "over": "patronage",
+   "tn": 35,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 99,
+   "over": "patronage",
+   "tn": 35,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 102,
+   "over": "patronage",
+   "tn": 37,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 139,
+   "over": "patronage",
+   "tn": 51,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 90,
+   "over": "patronage",
+   "tn": 32,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 89,
+   "over": "patronage",
+   "tn": 35,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 79,
+   "over": "patronage",
+   "tn": 31,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 143,
+   "over": "patronage",
+   "tn": 49,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 80,
+   "over": "patronage",
+   "tn": 33,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 101,
+   "over": "patronage",
+   "tn": 34,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 128,
+   "over": "patronage",
+   "tn": 41,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 165,
+   "over": "patronage",
+   "tn": 48,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 85,
+   "over": "patronage",
+   "tn": 32,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 135,
+   "over": "patronage",
+   "tn": 45,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 128,
+   "over": "patronage",
+   "tn": 35,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 151,
+   "over": "patronage",
+   "tn": 53,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 137,
+   "over": "patronage",
+   "tn": 45,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 100,
+   "over": "patronage",
+   "tn": 31,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 97,
+   "over": "imperial",
+   "tn": 34,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 116,
+   "over": "patronage",
+   "tn": 40,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 86,
+   "over": "patronage",
+   "tn": 31,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 100,
+   "over": "patronage",
+   "tn": 35,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 102,
+   "over": "patronage",
+   "tn": 33,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 103,
+   "over": "patronage",
+   "tn": 40,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 107,
+   "over": "patronage",
+   "tn": 40,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 129,
+   "over": "patronage",
+   "tn": 39,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 114,
+   "over": "patronage",
+   "tn": 41,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 133,
+   "over": "patronage",
+   "tn": 48,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 83,
+   "over": "patronage",
+   "tn": 31,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 105,
+   "over": "patronage",
+   "tn": 38,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 86,
+   "over": "patronage",
+   "tn": 31,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 124,
+   "over": "holy",
+   "tn": 46,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 93,
+   "over": "patronage",
+   "tn": 34,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 87,
+   "over": "patronage",
+   "tn": 34,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 104,
+   "over": "patronage",
+   "tn": 36,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 136,
+   "over": "patronage",
+   "tn": 47,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 86,
+   "over": "patronage",
+   "tn": 32,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 129,
+   "over": "patronage",
+   "tn": 41,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 81,
+   "over": "patronage",
+   "tn": 28,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 132,
+   "over": "patronage",
+   "tn": 47,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 115,
+   "over": "patronage",
+   "tn": 43,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 88,
+   "over": "patronage",
+   "tn": 32,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 93,
+   "over": "holy",
+   "tn": 32,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 124,
+   "over": "patronage",
+   "tn": 45,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 83,
+   "over": "patronage",
+   "tn": 31,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 105,
+   "over": "patronage",
+   "tn": 40,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 84,
+   "over": "globe",
+   "tn": 29,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 130,
+   "over": "patronage",
+   "tn": 43,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 105,
+   "over": "patronage",
+   "tn": 39,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 94,
+   "over": "holy",
+   "tn": 31,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 105,
+   "over": "patronage",
+   "tn": 35,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 126,
+   "over": "patronage",
+   "tn": 44,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 87,
+   "over": "patronage",
+   "tn": 32,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 131,
+   "over": "patronage",
+   "tn": 42,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 77,
+   "over": "patronage",
+   "tn": 30,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 147,
+   "over": "patronage",
+   "tn": 49,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 96,
+   "over": "patronage",
+   "tn": 36,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 128,
+   "over": "patronage",
+   "tn": 41,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 61,
+   "over": "globe",
+   "tn": 23,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 114,
+   "over": "patronage",
+   "tn": 42,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 95,
+   "over": "patronage",
+   "tn": 32,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 80,
+   "over": "holy",
+   "tn": 30,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 80,
+   "over": "patronage",
+   "tn": 28,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 141,
+   "over": "patronage",
+   "tn": 51,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 124,
+   "over": "patronage",
+   "tn": 44,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 72,
+   "over": "patronage",
+   "tn": 28,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 124,
+   "over": "patronage",
+   "tn": 40,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 112,
+   "over": "patronage",
+   "tn": 42,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 91,
+   "over": "patronage",
+   "tn": 31,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 113,
+   "over": "patronage",
+   "tn": 40,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 83,
+   "over": "patronage",
+   "tn": 33,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 136,
+   "over": "patronage",
+   "tn": 45,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 111,
+   "over": "patronage",
+   "tn": 42,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 88,
+   "over": "patronage",
+   "tn": 33,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 103,
+   "over": "patronage",
+   "tn": 37,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 128,
+   "over": "patronage",
+   "tn": 47,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 107,
+   "over": "patronage",
+   "tn": 36,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 105,
+   "over": "patronage",
+   "tn": 34,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 103,
+   "over": "patronage",
+   "tn": 36,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 143,
+   "over": "patronage",
+   "tn": 49,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 100,
+   "over": "patronage",
+   "tn": 38,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 135,
+   "over": "patronage",
+   "tn": 38,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 117,
+   "over": "patronage",
+   "tn": 41,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 124,
+   "over": "patronage",
+   "tn": 44,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 97,
+   "over": "patronage",
+   "tn": 34,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 93,
+   "over": "patronage",
+   "tn": 35,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 84,
+   "over": "patronage",
+   "tn": 31,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 142,
+   "over": "patronage",
+   "tn": 46,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 105,
+   "over": "patronage",
+   "tn": 39,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 93,
+   "over": "patronage",
+   "tn": 33,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 102,
+   "over": "patronage",
+   "tn": 38,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 137,
+   "over": "patronage",
+   "tn": 49,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 76,
+   "over": "holy",
+   "tn": 26,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 128,
+   "over": "patronage",
+   "tn": 42,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 75,
+   "over": "patronage",
+   "tn": 31,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 129,
+   "over": "patronage",
+   "tn": 45,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 117,
+   "over": "patronage",
+   "tn": 44,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 117,
+   "over": "patronage",
+   "tn": 41,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 113,
+   "over": "patronage",
+   "tn": 40,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 148,
+   "over": "patronage",
+   "tn": 45,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 71,
+   "over": "patronage",
+   "tn": 28,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 107,
+   "over": "patronage",
+   "tn": 37,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 116,
+   "over": "patronage",
+   "tn": 38,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 145,
+   "over": "patronage",
+   "tn": 50,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 118,
+   "over": "patronage",
+   "tn": 41,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 96,
+   "over": "patronage",
+   "tn": 34,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 90,
+   "over": "patronage",
+   "tn": 34,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 163,
+   "over": "patronage",
+   "tn": 50,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 101,
+   "over": "patronage",
+   "tn": 36,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 120,
+   "over": "patronage",
+   "tn": 41,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 114,
+   "over": "patronage",
+   "tn": 34,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 127,
+   "over": "patronage",
+   "tn": 45,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 114,
+   "over": "patronage",
+   "tn": 39,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 81,
+   "over": "patronage",
+   "tn": 28,
+   "np": 2,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 126,
+   "over": "patronage",
+   "tn": 45,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 141,
+   "over": "patronage",
+   "tn": 51,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 102,
+   "over": "patronage",
+   "tn": 34,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": true
+  },
+  {
+   "steps": 111,
+   "over": "patronage",
+   "tn": 40,
+   "np": 3,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 71,
+   "over": "patronage",
+   "tn": 30,
+   "np": 2,
+   "expansion": true,
+   "bankrupt": false
+  },
+  {
+   "steps": 112,
+   "over": "patronage",
+   "tn": 40,
+   "np": 4,
+   "expansion": false,
+   "bankrupt": false
+  },
+  {
+   "steps": 104,
+   "over": "patronage",
+   "tn": 41,
+   "np": 3,
+   "expansion": true,
+   "bankrupt": true
+  }
+ ],
+ "limits": [
+  [
+   "LIM-1",
+   "Texto/iconos de las cartas de Muestrario (agentes, ops, prestigio, ubicación, habilidades): el oráculo comprueba su coherencia interna (DATA-*), pero no puede compararlos con las imágenes de las cartas (no hay OCR de iconos).",
+   "DATA-loc"
+  ],
+  [
+   "LIM-2",
+   "Habilidades spice2x y renown (feria G): el texto sale de las cartas, no del libro; la feria se comprueba por conservación de florines pero se omite el reparto exacto.",
+   "G-omitida-habilidad"
+  ],
+  [
+   "LIM-3",
+   "Habilidades urban, rhodes y buffer en Batallas: las cuentas A/D se omiten cuando intervienen (pesos/adyacencias de la carta).",
+   "BATALLA-habilidad-omitida"
+  ],
+  [
+   "LIM-4",
+   "Batallas con reserva de piezas casi agotada (Gestión de Piezas, glosario): el atacante puede quedarse sin pieza que colocar; se omite la cuenta exacta.",
+   "BATALLA-reserva-justa-omitida"
+  ],
+  [
+   "LIM-5",
+   "Levas con reserva agotada (Gestión de Piezas): se omite la comprobación de la Leva concreta.",
+   "G4-gestion-de-piezas"
+  ],
+  [
+   "LIM-6",
+   "Florines sobre un hueco del Mercado (leftover de feria o compra sin carta en ninguna línea): el libro no lo regula; D2 se modela como «se quedan en su posición».",
+   "D2-florin-en-hueco-ambiguo"
+  ],
+  [
+   "LIM-7",
+   "Compra con la misma columna vacía en las dos líneas (E1): ambigüedad del libro.",
+   "E1e-ambiguo"
+  ],
+  [
+   "LIM-8",
+   "Empate total de Patronazgo (mismo prestigio y mismos florines): el libro no da desempate.",
+   "L2-empate-total-ambiguo"
+  ],
+  [
+   "LIM-9",
+   "Impuestos (F4): su efecto va por marco de decisión (pago o sometimiento); sólo se verifica por conservación de florines y piezas.",
+   "F4-impuestos-marco"
+  ],
+  [
+   "LIM-10",
+   "Batallas no clasificables (revuelta por Represalias, habilidad de carta): sólo se verifican por conservación.",
+   "BATALLA-no-clasificada"
+  ],
+  [
+   "LIM-11",
+   "Segunda venta de Monopolio del Alumbre (alum2): se verifica el rango del importe, no cuál de las cartas se vendió.",
+   "E3-alum2-segunda-venta"
+  ],
+  [
+   "LIM-12",
+   "La IA y el autoaprendizaje no se verifican contra el libro (sólo que sus jugadas sean legales según PR.moves, que sí se compara con el oráculo).",
+   null
+  ],
+  [
+   "LIM-13",
+   "Interfaz, vídeo, deshacer y PDFs: fuera del alcance del oráculo (probados aparte).",
+   null
+  ]
+ ],
+ "cover": {
+  "DATA-loc": 152,
+  "DATA-ops": 152,
+  "DATA-guerra-religion": 18,
+  "DATA-agentes": 125,
+  "DATA-bomba-sin-objetivo-fijo": 79,
+  "C1": 1800,
+  "C2": 975,
+  "C3": 575,
+  "C4": 4200,
+  "C5": 1200,
+  "C6": 1200,
+  "C7": 918,
+  "E1-legal": 15237,
+  "E5-legal": 15237,
+  "L2-legal": 15237,
+  "E3-legal": 15182,
+  "E-pass": 15237,
+  "L-canwin": 182060,
+  "L3": 15237,
+  "CONS-COIN": 43226,
+  "CONS-PIECE": 353922,
+  "SUBJ": 139177,
+  "EMPORIO": 42409,
+  "CONS-CARD": 213118,
+  "E1": 66293,
+  "D1": 38845,
+  "D2": 22818,
+  "L2": 7807,
+  "G1": 4908,
+  "G3": 2454,
+  "G5": 2454,
+  "G4": 28703,
+  "BAT-objetivo": 937,
+  "BAT-A": 754,
+  "BAT-D": 754,
+  "BAT-win": 861,
+  "BAT-bajas": 1586,
+  "D2-florin-en-hueco-ambiguo": 2061,
+  "E3": 5928,
+  "F9": 200,
+  "F4-impuestos-marco": 58,
+  "F8": 778,
+  "E2.2": 2810,
+  "F5": 270,
+  "F7": 76,
+  "L1": 533,
+  "F2": 344,
+  "BATALLA-habilidad-omitida": 76,
+  "BATALLA-reserva-justa-omitida": 107,
+  "G-omitida-habilidad": 167,
+  "F6": 18,
+  "F3": 33,
+  "L2-empate-total-ambiguo": 13,
+  "G4-gestion-de-piezas": 20,
+  "E3-alum2-segunda-venta": 23
+ },
+ "viol": {},
+ "mutate": ""
+}

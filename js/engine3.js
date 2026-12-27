@@ -52,7 +52,7 @@ function topMoves(S) {
 }
 
 function sellables(S, p) {
-  const pl = S.pl[p], out = pl.hand.slice().concat(pl.maids); // las damas solteras también se pueden vender (E3)
+  const pl = S.pl[p], out = pl.hand.slice().concat(pl.maids); // FAQ-Dama2: las damas solteras también se pueden vender (E3); las FAQ mandan sobre el libro
   for (const side of ['W', 'E']) for (const sl of pl[side]) sl.c.forEach((u, j) => { if (j === 0 || isEmp(u)) out.push(u); });
   return out;
 }
@@ -480,7 +480,12 @@ function applyTop(S, m) {
     case 'buy': {
       const cell = S.mkt[m.line][m.pos]; const c = cell.c;
       a.fed = a.fed || {};
-      for (let q = 0; q < m.pos; q++) { S.mkt[m.line][q].f++; a.fed[m.line + q] = 1; }
+      for (let q = 0; q < m.pos; q++) {
+        // E1: si el espacio está vacío, el florín va a la carta de esa columna en la otra línea del mercado
+        let ln = m.line;
+        if (S.mkt[ln][q].c == null) { const o = ln === 'E' ? 'W' : 'E'; if (S.mkt[o][q].c != null) ln = o; }
+        S.mkt[ln][q].f++; a.fed[ln + q] = 1;
+      }
       pl.coins -= m.pos; pl.coins += cell.f; cell.f = 0; cell.c = null;
       a.buy++;
       log(S, p, `Compra ${CBY[c].name} por ${m.pos} florín(es)`, [{ k: 'mkt', line: m.line, pos: m.pos }]);
@@ -597,7 +602,7 @@ function doFair(S, p, line) {
   const route = (east ? MAP_ROUTES.east : MAP_ROUTES.west)[key];
   log(S, p, `Feria comercial ${east ? 'oriental' : 'occidental'} desde ${PR.EMP_NAME[key]} (${ben} beneficios)`, [{ k: 'route', key }]);
   // beneficio de emporio
-  if (!S.opts.bankrupt) S.pl[p].coins += 1; // G6 (bancarrota): el que convoca no recibe el florín del emporio
+  if (!S.opts.bankrupt) S.pl[p].coins += 1; else S.china += 1; // G6 (bancarrota): el que convoca no recibe el florín del emporio; vuelve a China
   ben -= 1;
   const entered = [];
   if (ben > 0) {
