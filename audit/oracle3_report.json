@@ -1,0 +1,87 @@
+{
+ "cover": {
+  "V-cartas": 147,
+  "V-mazo": 147,
+  "V-excepción-card050": 1,
+  "V-total": 1,
+  "V-ops": 525,
+  "V-agentes": 148,
+  "E2-jugar": 9746,
+  "F-ops": 5656,
+  "F7": 2828,
+  "I1": 590,
+  "E2": 7926,
+  "F8": 906,
+  "F5": 321,
+  "E2-bomba-habilidad-omitida": 1371,
+  "E2-apostasia-sin-efecto-no-ofrecida": 176,
+  "F4": 1837,
+  "F4-legal": 368,
+  "F4-reserva-agotada": 208,
+  "F1": 536,
+  "F2": 656,
+  "F3": 158,
+  "E2-bomba-reserva-omitida": 1602,
+  "H1": 493,
+  "F-ops-omitido-twoops/cipher": 211,
+  "M2": 13,
+  "E2-reserva-agotada": 23
+ },
+ "viol": {
+  "F-ops": {
+   "n": 586,
+   "ex": [
+    "partida 0 paso 113 [marco ops]: Ops legales de Fugger (W) — de más en el motor: [\"W|35|1|1-2:1\",\"W|35|1|1-2:2\"]; faltan: []",
+    "partida 0 paso 114 [marco ops]: Ops legales de Fugger (W) — de más en el motor: [\"W|35|1|1-2:1\"]; faltan: []",
+    "partida 0 paso 115 [marco ops]: Ops legales de Fugger (W) — de más en el motor: [\"W|35|1|1-2:1\"]; faltan: []",
+    "partida 1 paso 86 [marco ops]: Ops legales de Fugger (W) — de más en el motor: [\"W|50|0|2-3:2\"]; faltan: []"
+   ]
+  },
+  "F4": {
+   "n": 207,
+   "ex": [
+    "partida 0 paso 115 [marco ops op:tax]: no se puede recaudar si el Imperio está saturado",
+    "partida 1 paso 86 [marco ops op:tax]: no se puede recaudar si el Imperio está saturado",
+    "partida 2 paso 116 [marco ops op:tax]: no se puede recaudar si el Imperio está saturado",
+    "partida 3 paso 13 [marco ops op:tax]: no se puede recaudar si el Imperio está saturado"
+   ]
+  }
+ },
+ "limits": [
+  [
+   "LIM3-1",
+   "Iconos de cartas (qué Op/Agente/bomba trae cada una): sólo se verifican nombre, Ubicación y mazo contra el módulo (147 cartas) y la coherencia interna; el contenido exacto de los iconos no tiene fuente textual (OCR de iconos no fiable). Verificado a ojo: card050 (el módulo da Francia, la imagen y DATA dicen Sacro Imperio) y card117/card048 (moneda del icono Someter: irrelevante, F5 da 1 florín siempre).",
+   "V-cartas"
+  ],
+  [
+   "LIM3-2",
+   "Color del icono de Someter: la ayuda del módulo dice «color y tipo coinciden»; el reglamento en español sólo dice tipo (Caballo/Torre/Peón). El motor sigue el reglamento. Discrepancia módulo↔libro documentada (el libro es la fuente).",
+   "F5"
+  ],
+  [
+   "LIM3-3",
+   "Votación contra un Vasallo: el módulo dice «no puede ser Vasallo»; el reglamento en español no lo dice (sólo «no puede estar en el mazo»). El motor sigue el reglamento. Discrepancia documentada.",
+   "F-ops"
+  ],
+  [
+   "LIM3-4",
+   "Ops con doble uso (twoops) y Criptografía (cipher): se omite la comparación de conjuntos de Ops (el marco admite dos usos por carta / Ops ajenas).",
+   "F-ops-omitido-twoops/cipher"
+  ],
+  [
+   "LIM3-5",
+   "Ops del Imperio (Rey = Campaña; República = Votación+Comercio): vienen de DATA.KINGS/REPUB sin fuente textual independiente.",
+   null
+  ],
+  [
+   "LIM3-6",
+   "Marcado «mar» de las Fronteras (corsario, piratas): viene de DATA.MAP_BORDERS (coordenadas del tablero), no verificado contra la imagen del mapa.",
+   "F7"
+  ],
+  [
+   "LIM3-7",
+   "IA, interfaz, vídeo, deshacer y PDFs: fuera del alcance.",
+   null
+  ]
+ ]
+}

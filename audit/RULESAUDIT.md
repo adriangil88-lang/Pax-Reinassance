@@ -24,3 +24,28 @@ Iconos/texto de cartas sin OCR · habilidades spice2x/renown/urban/rhodes/buffer
 
 ## Rendimiento
 200 partidas ≈ 17 s (≈21 600 jugadas); sin avisos SLOW. Semillas 1–13 × 200 partidas: 0 violaciones.
+
+---
+# 3ª auditoría — oráculo nº 3 (`audit/oracle3.js`)
+
+`node audit/oracle3.js [partidas=60] [semilla=1]` · `ALLMUT=1` (12 mutantes) · `DUMP=1`.
+**Fuente independiente nueva:** las ayudas del módulo VASSAL (`Pax_Renaissance_5_vmod.zip`: tax, siege, corsair, inquisitor, behead, vote, campaign, trade shift, coronation, regime change, battles…) y los metadatos de las 147 cartas de mazo del módulo (`audit/vmod_cards.json`: nombre, Ubicación, mazo), además del reglamento. El oráculo enumera por su cuenta las jugadas legales de cada marco y las compara con `PR.moves`.
+
+## Qué cubre (todo lo que la 2ª auditoría dejó como límite verificable)
+- **Datos de cartas (LIM-1):** 147/147 cartas coinciden con el módulo en nombre, mazo y expansión; Ubicación coincide en 146 (la restante, *The Last Knight*, es un error de metadatos del módulo: la imagen card050 y DATA dicen Sacro Imperio, verificado a ojo).
+- **Ops (F1–F9):** conjuntos exactos de objetivos legales de Comercio, Asedio, Impuestos, Someter, Votación, Decapitación, Campaña y Corsario; efectos (florines, Dieta de Worms, Pacificación, Asesino, impuesto pagar/someter + Leva).
+- **Agentes (E2):** destinos legales de Alfil, Caballo/Torre, Pirata y Cubo; coste de desplazar (1 florín a China, la pieza queda Sometida).
+- **Variantes de jugar una carta:** Coronación (Rey sin dueño), Cambio de Comercio (H1, Prestigio de Descubrimiento sin contar la carta jugada), Apostasía (M2) y bombas de Batalla (según atacantes/defensores del oráculo).
+- Habilidades de expansión `syncW`/`syncA` (los Alfiles no silencian) modeladas en el oráculo.
+
+## Resultado
+Sin fallos nuevos del motor: 8+ semillas × 200 partidas con 0 violaciones; 12 mutantes detectados (apoNoop, shiftSpice, shiftNoPrestige, taxPay, agentDisplace, corsairSame, siegeNoPirate, commerceNoTake, campaignSelf, beheadSelf, inquisitorPac, taxCityFree).
+Falsos positivos del oráculo corregidos: reserva de piezas agotada (Leva por impuesto, desplazar con Agente), Hermetismo/Humanismo, apostasía sin efecto, nº de discos negros.
+
+## Discrepancias módulo ↔ libro (documentadas, el motor sigue el libro)
+1. Someter: el módulo dice «mismo color y tipo»; el libro sólo «tipo».
+2. Votación: el módulo dice «no puede ser Vasallo»; el libro no lo dice.
+3. Marca `coin` de Someter: irrelevante (F5 da siempre 1 florín).
+
+## Límites (LIM3-1…7, dentro del oráculo)
+Contenido exacto de iconos sin fuente textual · Ops con `twoops`/`cipher` · Ops de los Imperios (DATA.KINGS/REPUB) · marcas «mar» de las Fronteras · IA/UI/vídeo/PDF.

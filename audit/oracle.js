@@ -12,6 +12,19 @@ const MAXSTEPS = +(process.env.MAXSTEPS || 1500);
 
 /* ---------- carga del motor en un contexto aislado (con mutaciones opcionales) ---------- */
 const MUTANTS = {
+  // --- mutantes del oráculo 3 ---
+  apoNoop: ['engine3.js', "for (const u of all) { const n = cname(u);", "for (const u of []) { const n = cname(u);"],
+  shiftSpice: ['engine3.js', "S.disc.w = ['trebizond'];", "S.disc.w = ['spice'];"],
+  shiftNoPrestige: ['engine3.js', "PR.prestige(S, p, 'discovery') >= 1", "true"],
+  taxPay: ['engine3.js', "if (m.pay) { PR.pay(S, p, 1);", "if (m.pay) { PR.pay(S, p, 0);"],
+  agentDisplace: ['engine3.js', "if (old) { PR.pay(S, p, 1); PR.subdueCityPiece(S, m.card, m.idx, m.card); }", "if (old) { PR.subdueCityPiece(S, m.card, m.idx, m.card); }"],
+  corsairSame: ['engine3.js', "if (bb && bb.k === 'p' && bb.c === op.c) return;", ""],
+  siegeNoPirate: ['engine3.js', "if (b && b.k === 'p') out.push({ kind: 'pirate', key: k });", ""],
+  commerceNoTake: ['engine3.js', "cell.f--; S.pl[p].coins++;", "S.pl[p].coins++;"],
+  campaignSelf: ['engine3.js', "if (E.lord === x) continue; // un Vasallo no puede hacer campaña contra su Soberano", ""],
+  beheadSelf: ['engine3.js', "if (t === u) return; const tl", "const tl"],
+  inquisitorPac: ['engine3.js', "if (s) { const pc = S.emp[s.emp].subj.splice(s.n, 1)[0]; PR.freePiece(S, pc); log(S, p, 'Pacificación: elimina una Pieza Sometida', [{ k: 'slot', ...m.to }]); }", ""],
+  taxCityFree: ['engine3.js', "PR.freeCities(S, x).length) out.push({ key: k, emp: x });", "true) out.push({ key: k, emp: x });"],
   fairBankrupt: ['engine3.js', "if (!S.opts.bankrupt) S.pl[p].coins += 1; else S.china += 1;", "S.pl[p].coins += 0;"],
   buyCost: ['engine3.js', "pl.coins -= m.pos; pl.coins += cell.f;", "pl.coins -= m.pos + 1; pl.coins += cell.f;"],
   sellValue: ['engine2.js', "return 2;\n};", "return 3;\n};"],
@@ -197,5 +210,5 @@ function checkConservation(S, before0, id0) {
 }
 
 module.exports = { PR, DATA, ctx, clone, viol, cover, eq, ok, VIOL, COVER, RULE, WEST, EAST, BORDERS, bordersOfCard, bCards, bKey, adj, isEmpU, empOf, CARD, REL, hasAb, eachSlot, eachCard, anyAbility, silenced, immuneOwner,
-  checkSetup, checkConservation, coinsTotal, pieceCensus, setTag: t => curTag = t, setDump: d => dumpState = d, setGame: (g, s) => { curGame = g; curStep = s; }, MAXSTEPS, NG, SEED0, POLICY, ONLY, MUTATE, MUTANTS };
+  checkSetup, checkConservation, coinsTotal, pieceCensus, setTag: t => curTag = t, setDump: d => dumpState = d, setGame: (g, s) => { curGame = g; curStep = s; }, MAXSTEPS, NG, SEED0, POLICY, ONLY, MUTATE, MUTANTS, MUTANTS3: ['apoNoop', 'shiftSpice', 'shiftNoPrestige', 'taxPay', 'agentDisplace', 'corsairSame', 'siegeNoPirate', 'commerceNoTake', 'campaignSelf', 'beheadSelf', 'inquisitorPac', 'taxCityFree'] };
 if (require.main === module) require('./oracle_run.js');
