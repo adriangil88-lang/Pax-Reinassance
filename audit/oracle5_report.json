@@ -1,0 +1,54 @@
+{
+ "cover": {
+  "Q0": 30,
+  "Q1": 28,
+  "Q2-sometidas": 398,
+  "Q2": 1200,
+  "Q2-mapa": 153,
+  "Q2-ninguna": 49,
+  "Q4": 800,
+  "Q3-ops": 24558,
+  "Q3-twoops": 3015,
+  "Q3-cipher": 798,
+  "Q3-cipher-usable": 115,
+  "Q3-cipher-sin-objetivo": 284
+ },
+ "viol": {},
+ "limits": [
+  [
+   "LIM5-1",
+   "Prestigios y Ops de Reyes/Repúblicas: leídos de las imágenes de las 20 cartas de Imperio del módulo (Q0). Los prestigios de Rey de HRE, Bizancio, Francia, Inglaterra y Aragón se dan por «ninguno» al no verse icono; si la imagen lo ocultara no habría otra fuente.",
+   "Q0"
+  ],
+  [
+   "LIM5-2",
+   "Criptografía: el texto dice «una Op política occidental en un muestrario ajeno»; «política» = iconos púrpura (Decapitar, Impuestos, Someter, Votar), contrastado con las imágenes de las cartas y la ayuda («una Votación es una batalla política»). La frase del libro no define el término: ambigüedad resuelta por los iconos.",
+   "Q3-cipher"
+  ],
+  [
+   "LIM5-3",
+   "Gestión de Piezas: el glosario define Piezas sólo como Torres y Caballos (los Alfiles y cubos no se retiran de ningún sitio). El oráculo lo modela así; la elección de QUÉ posición del mapa se retira (cuando no hay Sometidas) es del jugador según el glosario («cualquier posición») y el motor toma la primera: se verifica el origen (Sometidas antes que mapa) y el recuento, no la elección.",
+   "Q2-mapa"
+  ],
+  [
+   "LIM5-4",
+   "Concesiones dobles: persiste la ambigüedad de LIM4-2 (suma vs. producto). Urbanización: persiste LIM4-8.",
+   null
+  ],
+  [
+   "LIM5-5",
+   "Cartas 247, 303 y 305 (promos) sin imagen en el módulo: sin fuente independiente.",
+   null
+  ],
+  [
+   "LIM5-7",
+   "Religión suprema (L3): la ayuda del módulo cuenta las Piezas «en juego» y el reglamento en español «en sus Teocracias»; el motor sigue el libro (el oráculo 1 lo verifica). Discrepancia módulo↔libro documentada.",
+   null
+  ],
+  [
+   "LIM5-6",
+   "IA, interfaz, vídeo, deshacer y PDFs: fuera de alcance.",
+   null
+  ]
+ ]
+}

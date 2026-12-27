@@ -47,13 +47,13 @@ const subjects = (S, sl) => { const o = []; for (const u of sl.c) if (emp(u)) S.
 const opsOf = (S, u) => { if (emp(u)) { const i = eI(u); if (S.emp[i].face === 'K') return [{ op: 'campaign' }]; const r = DATA.REPUB[i], o = []; if (r.vote) o.push({ op: 'vote', side: r.vote }); o.push({ op: 'commerce', side: r.commerce }); return o; } return CARD[u].ops || []; };
 
 // ---------- F: Ops — enumeración independiente (ayudas del módulo + reglamento) ----------
-function opKeys(S, p, f) {
-  const out = [], side = f.side; const slots = S.pl[p][side];
+function opKeys(S, p, f, own = p, polOnly = false) {
+  const out = [], side = f.side; const slots = S.pl[own][side];
   slots.forEach((sl, si) => {
     for (const u of sl.c) {
       if (f.used.includes(u)) continue;
       opsOf(S, u).forEach((op, oi) => {
-        if (silenced(S, p, side, sl) && op.op !== 'inquisitor') return;                         // un Alfil en la carta impide todas sus Ops salvo las religiosas
+        if (silenced(S, own, side, sl) && op.op !== 'inquisitor') return; if (polOnly && !['behead', 'tax', 'repress', 'vote'].includes(op.op)) return;                         // un Alfil en la carta impide todas sus Ops salvo las religiosas
         const L = locCards(cardLoc(S, u)); const K = x => out.push(`${side}|${u}|${oi}|${x}`);
         switch (op.op) {
           case 'commerce': ['E', 'W'].forEach(l => { if (l === op.side) S.mkt[l].forEach((c, pos) => { if (c.f > 0) K(`${l}:${pos}`); }); }); break;
@@ -246,4 +246,5 @@ function main() {
   fs.writeFileSync(path.join(__dirname, 'oracle3_report.json'), JSON.stringify({ cover: COVER, viol: VIOL, limits: LIMITS }, null, 1)); process.exitCode = bad.length ? 1 : 0;
 }
 function mutAll() { const cp = require('child_process'); const names = (require('./oracle.js').MUTANTS3 || []); let miss = 0; for (const n of names) { const r = cp.spawnSync('node', [__filename, '300', '2'], { env: { ...process.env, ALLMUT: '', MUTATE: n }, encoding: 'utf8' }); const ids = (r.stdout.match(/^ [A-Za-z0-9.-]+ +×\d+/gm) || []).map(x => x.trim()); console.log(`${ids.length ? 'DETECTADO   ' : 'NO DETECTADO'} ${n} ${ids.slice(0, 4).join(' | ')}`); if (!ids.length) miss++; } console.log(miss ? `FALLO: ${miss}` : `Todos (${names.length}) detectados`); process.exit(miss ? 1 : 0); }
-main();
+module.exports = { opKeys, opsOf, engOpKey, SIMPLE, hasAb, anyAb, silenced };
+if (require.main === module) main();

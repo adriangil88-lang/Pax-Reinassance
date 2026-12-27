@@ -33,6 +33,12 @@ const MUTANTS = {
   flipVassalStays: ['engine2.js', "if (wasVassal) { const sl", "if (false) { const sl"],
   takeFace: ['engine2.js', "placeIndependent(S, p, i, 'K', bishop);", "placeIndependent(S, p, i, 'R', bishop);"],
   vassalLord: ['engine2.js', "e.owner = p; e.lord = lordIdx;", "e.owner = p; e.lord = null;"],
+  cipherCommerce: ['engine3.js', "const POLITICAL = ['behead', 'tax', 'repress', 'vote'];", "const POLITICAL = ['behead', 'tax', 'repress', 'vote', 'commerce'];"],
+  cipherAnySide: ['engine3.js', "return side === 'W' && !used && PR.hasAbility(S, p, 'cipher')", "return !used && PR.hasAbility(S, p, 'cipher')"],
+  acqNoSubj: ['engine.js', "if (takeRes(S, t, c)) return true;\n  for (let i = 0; i < 10; i++) {\n    const sub", "if (takeRes(S, t, c)) return true;\n  for (let i = 0; i < 0; i++) {\n    const sub"],
+  acqNoPirate: ['engine.js', "b.k === 'p' && t === 'r' && b.c === c && !(SKIP", "false && !(SKIP"],
+  repubNoVote: ['engine.js', "if (r.vote) out.push({ op: 'vote', side: r.vote });", "if (false) out.push({ op: 'vote', side: r.vote });"],
+  fairBankrupt2: ['engine3.js', "if (!S.opts.bankrupt) S.pl[p].coins += 1; else S.china += 1; // G6", "S.pl[p].coins += 1; // G6"],
   // --- mutantes del oráculo 3 ---
   apoNoop: ['engine3.js', "for (const u of all) { const n = cname(u);", "for (const u of []) { const n = cname(u);"],
   shiftSpice: ['engine3.js', "S.disc.w = ['trebizond'];", "S.disc.w = ['spice'];"],
@@ -231,5 +237,5 @@ function checkConservation(S, before0, id0) {
 }
 
 module.exports = { PR, DATA, ctx, clone, viol, cover, eq, ok, VIOL, COVER, RULE, WEST, EAST, BORDERS, bordersOfCard, bCards, bKey, adj, isEmpU, empOf, CARD, REL, hasAb, eachSlot, eachCard, anyAbility, silenced, immuneOwner,
-  checkSetup, checkConservation, coinsTotal, pieceCensus, setTag: t => curTag = t, setDump: d => dumpState = d, setGame: (g, s) => { curGame = g; curStep = s; }, MAXSTEPS, NG, SEED0, POLICY, ONLY, MUTATE, MUTANTS, MUTANTS4: ['flipNoDropVassals', 'flipVassalStays', 'takeFace', 'vassalLord', 'urbanOff', 'rhodesOff', 'bufferOff', 'rhodesAllTypes', 'sell4Hand', 'sell4Tab', 'spice2xOff', 'renownFair', 'torchCost', 'repubVoff', 'patLawOff', 'astroOff', 'handUnl', 'fortFree', 'galleysPaid', 'twoopsOne'], MUTANTS3: ['apoNoop', 'shiftSpice', 'shiftNoPrestige', 'taxPay', 'agentDisplace', 'corsairSame', 'siegeNoPirate', 'commerceNoTake', 'campaignSelf', 'beheadSelf', 'inquisitorPac', 'taxCityFree'] };
+  checkSetup, checkConservation, coinsTotal, pieceCensus, setTag: t => curTag = t, setDump: d => dumpState = d, setGame: (g, s) => { curGame = g; curStep = s; }, MAXSTEPS, NG, SEED0, POLICY, ONLY, MUTATE, MUTANTS, MUTANTS5: ['cipherCommerce', 'cipherAnySide', 'acqNoSubj', 'acqNoPirate', 'repubNoVote', 'fairBankrupt2'], MUTANTS4: ['flipNoDropVassals', 'flipVassalStays', 'takeFace', 'vassalLord', 'urbanOff', 'rhodesOff', 'bufferOff', 'rhodesAllTypes', 'sell4Hand', 'sell4Tab', 'spice2xOff', 'renownFair', 'torchCost', 'repubVoff', 'patLawOff', 'astroOff', 'handUnl', 'fortFree', 'galleysPaid', 'twoopsOne'], MUTANTS3: ['apoNoop', 'shiftSpice', 'shiftNoPrestige', 'taxPay', 'agentDisplace', 'corsairSame', 'siegeNoPirate', 'commerceNoTake', 'campaignSelf', 'beheadSelf', 'inquisitorPac', 'taxCityFree'] };
 if (require.main === module) require('./oracle_run.js');

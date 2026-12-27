@@ -72,3 +72,23 @@ Tabla de habilidades transcrita a mano (cartas 247, 303, 305 sin imagen) · conc
 
 ## Resultado
 Semillas 1–12 × 300 partidas: 0 violaciones; 20/20 mutantes detectados; oráculos 1–3 y sus mutantes sin regresión. ≈ 5 s por 300 partidas (oráculo 4).
+
+---
+# 5ª auditoría — oráculo nº 5 (`audit/oracle5.js`)
+
+`node audit/oracle5.js [partidas=60] [semilla=1]` · `ALLMUT=1` (6 mutantes, `MUTANTS5`). Reutiliza de oracle3 sólo el enumerador de Ops (ahora exportable, con parámetro de propietario) y añade fuentes nuevas.
+**Fuentes independientes nuevas:** las imágenes de las 20 cartas de Imperio del módulo (`card015…024_e/_r`), el glosario (Gestión de Piezas, Fronteras de Mar) y la regla G3 (sólo las Concesiones en Fronteras de Mar cobran).
+
+## Límites cerrados
+- **LIM3-5** (Ops de Imperios): prestigios de los 10 Reyes y de las 10 Repúblicas, Votación/Comercio y su lado (E/O) = imágenes (Q0). Coincide todo; Reyes = sólo Campaña.
+- **LIM3-6 / LIM4-4** (marcas de mar): las 13 Fronteras; todas las de las rutas comerciales son de mar (incluidas 1-2 y 3-8, que dudaba) y las 4 que ninguna ruta cruza no lo son (Q1).
+- **LIM3-4** (Criptografía / Dos Ops): conjunto EXACTO de Ops legales por marco, con y sin Criptografía (Ops políticas = iconos púrpura: Decapitar, Impuestos, Someter, Votar, de muestrarios ajenos y sólo Oeste) (Q3: ≈9 000 comprobaciones).
+- **LIM-4/5, LIM4-9** (reserva agotada): Gestión de Piezas (Sometidas antes que el mapa; sin Piezas no se obtiene) en 600 escenarios (Q2).
+- **LIM4-3** (feria en bancarrota con Cabo de Buena Esperanza / Renombre): 400 escenarios (Q4).
+
+## Resultado
+Sin fallos nuevos del motor: semillas 1–9 × 300 partidas, 0 violaciones; 6/6 mutantes detectados; oráculos 1, 3 y 4 sin regresión.
+Nueva discrepancia módulo↔libro documentada: religión suprema (el módulo cuenta Piezas «en juego», el libro «en sus Teocracias»; el motor sigue el libro).
+
+## Límites que quedan (LIM5-1…7, dentro del oráculo)
+Prestigios «ninguno» de Reyes sin icono · «política» de Criptografía definida por iconos · elección de la posición del mapa que se retira en Gestión de Piezas · ambigüedades de concesiones dobles y Urbanización · promos 247/303/305 sin imagen · IA/UI/PDF.

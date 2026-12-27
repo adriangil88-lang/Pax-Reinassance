@@ -6,47 +6,28 @@
   "V-total": 1,
   "V-ops": 525,
   "V-agentes": 148,
-  "E2-jugar": 9746,
-  "F-ops": 5656,
-  "F7": 2828,
-  "I1": 590,
-  "E2": 7926,
-  "F8": 906,
-  "F5": 321,
-  "E2-bomba-habilidad-omitida": 1371,
-  "E2-apostasia-sin-efecto-no-ofrecida": 176,
-  "F4": 1837,
-  "F4-legal": 368,
-  "F4-reserva-agotada": 208,
-  "F1": 536,
-  "F2": 656,
-  "F3": 158,
-  "E2-bomba-reserva-omitida": 1602,
-  "H1": 493,
-  "F-ops-omitido-twoops/cipher": 211,
-  "M2": 13,
-  "E2-reserva-agotada": 23
+  "E2-jugar": 6606,
+  "E2": 5233,
+  "E2-bomba-reserva-omitida": 952,
+  "F-ops": 3556,
+  "F7": 1778,
+  "F8": 576,
+  "F2": 397,
+  "E2-bomba-habilidad-omitida": 916,
+  "I1": 429,
+  "F1": 397,
+  "F5": 213,
+  "H1": 361,
+  "F-ops-omitido-twoops/cipher": 85,
+  "F3": 101,
+  "F4": 613,
+  "F4-legal": 110,
+  "E2-apostasia-sin-efecto-no-ofrecida": 109,
+  "F4-reserva-agotada": 1,
+  "E2-reserva-agotada": 7,
+  "M2": 8
  },
- "viol": {
-  "F-ops": {
-   "n": 586,
-   "ex": [
-    "partida 0 paso 113 [marco ops]: Ops legales de Fugger (W) — de más en el motor: [\"W|35|1|1-2:1\",\"W|35|1|1-2:2\"]; faltan: []",
-    "partida 0 paso 114 [marco ops]: Ops legales de Fugger (W) — de más en el motor: [\"W|35|1|1-2:1\"]; faltan: []",
-    "partida 0 paso 115 [marco ops]: Ops legales de Fugger (W) — de más en el motor: [\"W|35|1|1-2:1\"]; faltan: []",
-    "partida 1 paso 86 [marco ops]: Ops legales de Fugger (W) — de más en el motor: [\"W|50|0|2-3:2\"]; faltan: []"
-   ]
-  },
-  "F4": {
-   "n": 207,
-   "ex": [
-    "partida 0 paso 115 [marco ops op:tax]: no se puede recaudar si el Imperio está saturado",
-    "partida 1 paso 86 [marco ops op:tax]: no se puede recaudar si el Imperio está saturado",
-    "partida 2 paso 116 [marco ops op:tax]: no se puede recaudar si el Imperio está saturado",
-    "partida 3 paso 13 [marco ops op:tax]: no se puede recaudar si el Imperio está saturado"
-   ]
-  }
- },
+ "viol": {},
  "limits": [
   [
    "LIM3-1",
