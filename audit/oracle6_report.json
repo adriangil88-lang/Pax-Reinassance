@@ -1,0 +1,61 @@
+{
+ "cover": {
+  "R1": 12,
+  "R2": 6738,
+  "R4": 42336,
+  "R3": 720,
+  "R7-acepta": 122,
+  "R7-tolera": 118,
+  "R7-lanza": 171,
+  "R6": 30,
+  "R6-terminadas": 30,
+  "R7-corrompe": 4,
+  "R5": 3176,
+  "R5-easy": 374,
+  "R5-medium": 554,
+  "R5-hard": 660
+ },
+ "viol": {},
+ "limits": [
+  [
+   "LIM6-1",
+   "R7 (jugadas ilegales): el motor NO valida las jugadas en PR.apply (confía en que vengan de PR.moves); la interfaz (ui.js:219, 294) y la red filtran contra PR.moves. Se registra cuántas manipulaciones lanzan o dejan el estado manipulable; no se considera fallo mientras ese filtro exista.",
+   "R7-acepta"
+  ],
+  [
+   "LIM6-7",
+   "China puede quedar con saldo negativo: el reglamento (C7) dice que los florines no son un límite riguroso y se usan discos extra; el motor la lleva como libro de cuentas (la suma total se conserva: oráculo 1).",
+   null
+  ],
+  [
+   "LIM6-8",
+   "Las cartas vendidas/descartadas salen del estado (no hay pila de descarte de cartas): el recuento (R4) sólo puede exigir que el total no suba y que no haya duplicados.",
+   "R4"
+  ],
+  [
+   "LIM6-2",
+   "Determinismo (R1) sólo con las mismas decisiones; la IA usa Math.random por defecto (variedad de decisiones opcionales querida por el usuario), por eso se audita con rng inyectado.",
+   "R1"
+  ],
+  [
+   "LIM6-3",
+   "R4 comprueba cartas únicas y recuento total; la conservación de piezas/florines la hacen los oráculos 1–5.",
+   "R4"
+  ],
+  [
+   "LIM6-4",
+   "Rendimiento de la IA difícil en móvil (iPhone 14 Pro) no medido aquí: sólo corrección de jugadas.",
+   "R5-hard"
+  ],
+  [
+   "LIM6-5",
+   "Promos 247/301–305: sin imagen en el módulo ni mención en el reglamento (bgg210061); sólo se audita su coherencia interna (cartas únicas, jugadas legales).",
+   null
+  ],
+  [
+   "LIM6-6",
+   "Ambigüedades abiertas: concesiones dobles suma/producto; Urbanización (quién la usa).",
+   null
+  ]
+ ]
+}

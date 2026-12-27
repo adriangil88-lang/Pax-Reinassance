@@ -92,3 +92,21 @@ Nueva discrepancia módulo↔libro documentada: religión suprema (el módulo cu
 
 ## Límites que quedan (LIM5-1…7, dentro del oráculo)
 Prestigios «ninguno» de Reyes sin icono · «política» de Criptografía definida por iconos · elección de la posición del mapa que se retira en Gestión de Piezas · ambigüedades de concesiones dobles y Urbanización · promos 247/303/305 sin imagen · IA/UI/PDF.
+
+---
+# 6ª auditoría — oráculo nº 6 (`audit/oracle6.js`)
+
+`node audit/oracle6.js [partidas=40] [semilla=1]` · `ALLMUT=1` (6 mutantes, `MUTANTS6`) · `AIGAMES=n` partidas de IA.
+**Ángulo nuevo: el contrato del motor** (los oráculos 1–5 verifican reglas; éste verifica que el motor sea fiable como base de guardar/cargar, red, deshacer y vídeo).
+
+## Qué comprueba
+- **R1** determinismo: misma semilla + mismas decisiones = misma partida (base del repaso en vídeo, la sincronía en red y el deshacer por reproducción).
+- **R2** `PR.moves` no muta el estado y es estable · **R3** guardar/cargar (ida y vuelta JSON) a mitad de partida da las mismas jugadas y el mismo futuro.
+- **R4** integridad en cada paso: sin cartas duplicadas, el número de cartas nunca sube, jugador activo y marcos válidos, florines enteros y no negativos.
+- **R5** las IA fácil/media/difícil sólo eligen jugadas legales y no mutan el estado · **R6** las partidas terminan y nunca quedan sin jugadas · **R7** (informativo) jugadas manipuladas.
+
+## Resultado
+Sin fallos del motor (semillas 1–4, hasta 30 partidas + 9 de IA cada una; ≈ 15 s). 6/6 mutantes detectados. Dos aparentes fallos eran del oráculo y se corrigieron: China con saldo negativo es correcto (C7: «los florines no son un límite riguroso, se usan discos extra») y el total de cartas baja legítimamente (venta, feria, compra de cometa).
+
+## Límites (LIM6-1…8, dentro del oráculo)
+`PR.apply` no valida jugadas ilegales (la interfaz y la red las filtran con `PR.moves`; 93 de 229 manipulaciones se aceptan, 1 deja `PR.moves` roto) · determinismo sólo con rng inyectado (la IA usa `Math.random` por diseño) · rendimiento de la IA en móvil no medido · promos 247/301–305 sin fuente (ni imagen ni reglamento bgg210061) · ambigüedades abiertas (concesiones dobles, Urbanización) · deshacer/vídeo viven en `ui.js` (requieren DOM) y sólo se cubre su base determinista.

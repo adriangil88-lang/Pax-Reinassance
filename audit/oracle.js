@@ -39,6 +39,12 @@ const MUTANTS = {
   acqNoPirate: ['engine.js', "b.k === 'p' && t === 'r' && b.c === c && !(SKIP", "false && !(SKIP"],
   repubNoVote: ['engine.js', "if (r.vote) out.push({ op: 'vote', side: r.vote });", "if (false) out.push({ op: 'vote', side: r.vote });"],
   fairBankrupt2: ['engine3.js', "if (!S.opts.bankrupt) S.pl[p].coins += 1; else S.china += 1; // G6", "S.pl[p].coins += 1; // G6"],
+  movesMutates: ['engine3.js', "PR.moves = function (S) {", "PR.moves = function (S) { S.acts.tmp = (S.acts.tmp || 0) + 1;"],
+  applyRandom: ['engine3.js', "PR.apply = function (S, m) {", "PR.apply = function (S, m) { if (Math.random() < 0.01) S.pl[0].coins++;"],
+  dupCard: ['engine3.js', "PR.apply = function (S, m) {", "PR.apply = function (S, m) { if (S.tn === 2 && !S.dupd) { S.dupd = 1; S.pl[0].hand.push(S.pl[1].hand[0] != null ? S.pl[1].hand[0] : S.deck.W[0]); }"],
+  stuckLate: ['engine3.js', "PR.moves = function (S) {", "PR.moves = function (S) { if (S.tn > 30 && !S.pend.length) return [];"],
+  aiIllegal: ['ai.js', "if (mv.length === 1) return mv[0];", "if (mv.length === 1) return { t: 'zzz' };"],
+  moreCards: ['engine3.js', "PR.apply = function (S, m) {", "PR.apply = function (S, m) { if (S.tn === 3 && !S.dupd) { S.dupd = 1; S.deck.W.push(S.deck.W[0]); }"],
   // --- mutantes del oráculo 3 ---
   apoNoop: ['engine3.js', "for (const u of all) { const n = cname(u);", "for (const u of []) { const n = cname(u);"],
   shiftSpice: ['engine3.js', "S.disc.w = ['trebizond'];", "S.disc.w = ['spice'];"],
@@ -237,5 +243,5 @@ function checkConservation(S, before0, id0) {
 }
 
 module.exports = { PR, DATA, ctx, clone, viol, cover, eq, ok, VIOL, COVER, RULE, WEST, EAST, BORDERS, bordersOfCard, bCards, bKey, adj, isEmpU, empOf, CARD, REL, hasAb, eachSlot, eachCard, anyAbility, silenced, immuneOwner,
-  checkSetup, checkConservation, coinsTotal, pieceCensus, setTag: t => curTag = t, setDump: d => dumpState = d, setGame: (g, s) => { curGame = g; curStep = s; }, MAXSTEPS, NG, SEED0, POLICY, ONLY, MUTATE, MUTANTS, MUTANTS5: ['cipherCommerce', 'cipherAnySide', 'acqNoSubj', 'acqNoPirate', 'repubNoVote', 'fairBankrupt2'], MUTANTS4: ['flipNoDropVassals', 'flipVassalStays', 'takeFace', 'vassalLord', 'urbanOff', 'rhodesOff', 'bufferOff', 'rhodesAllTypes', 'sell4Hand', 'sell4Tab', 'spice2xOff', 'renownFair', 'torchCost', 'repubVoff', 'patLawOff', 'astroOff', 'handUnl', 'fortFree', 'galleysPaid', 'twoopsOne'], MUTANTS3: ['apoNoop', 'shiftSpice', 'shiftNoPrestige', 'taxPay', 'agentDisplace', 'corsairSame', 'siegeNoPirate', 'commerceNoTake', 'campaignSelf', 'beheadSelf', 'inquisitorPac', 'taxCityFree'] };
+  checkSetup, checkConservation, coinsTotal, pieceCensus, setTag: t => curTag = t, setDump: d => dumpState = d, setGame: (g, s) => { curGame = g; curStep = s; }, MAXSTEPS, NG, SEED0, POLICY, ONLY, MUTATE, MUTANTS, MUTANTS6: ['movesMutates', 'applyRandom', 'dupCard', 'stuckLate', 'aiIllegal', 'moreCards'], MUTANTS5: ['cipherCommerce', 'cipherAnySide', 'acqNoSubj', 'acqNoPirate', 'repubNoVote', 'fairBankrupt2'], MUTANTS4: ['flipNoDropVassals', 'flipVassalStays', 'takeFace', 'vassalLord', 'urbanOff', 'rhodesOff', 'bufferOff', 'rhodesAllTypes', 'sell4Hand', 'sell4Tab', 'spice2xOff', 'renownFair', 'torchCost', 'repubVoff', 'patLawOff', 'astroOff', 'handUnl', 'fortFree', 'galleysPaid', 'twoopsOne'], MUTANTS3: ['apoNoop', 'shiftSpice', 'shiftNoPrestige', 'taxPay', 'agentDisplace', 'corsairSame', 'siegeNoPirate', 'commerceNoTake', 'campaignSelf', 'beheadSelf', 'inquisitorPac', 'taxCityFree'] };
 if (require.main === module) require('./oracle_run.js');
